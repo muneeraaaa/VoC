@@ -1,0 +1,38 @@
+# File: docker-compose.yml
+# Local development: Python app + PostgreSQL database
+
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: voc_user
+      POSTGRES_PASSWORD: localpass123
+      POSTGRES_DB: voc_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voc_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_USER: voc_user
+      DB_PASSWORD: localpass123
+      DB_NAME: voc_db
+    volumes:
+      - .:/app
+    command: python src/pipeline.py
+
+volumes:
+  postgres_data:
