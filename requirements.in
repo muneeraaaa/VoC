@@ -1,0 +1,12 @@
+numpy
+scipy
+pandas
+scikit-learn
+bertopic
+hdbscan
+dash
+matplotlib
+plotly
+psycopg2-binary
+google-play-scraper
+apscheduler
